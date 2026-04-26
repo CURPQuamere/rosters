@@ -3,117 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MLEA | Personnel Management</title>
+    <title>AGENCY TERMINAL | ANALYTICS</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
         :root {
-            --mlea-navy: #0a192f;
-            --mlea-gold: #b08d57;
-            --bg: #f4f7f6;
-            --card-bg: #ffffff;
-            --text: #2d3436;
+            --police-blue: #0b1426;
+            --accent-gold: #c5a059;
+            --terminal-green: #2ecc71;
+            --text-gray: #aebbc9;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
+            background-color: #050a14;
+            color: var(--text-gray);
+            font-family: 'Share Tech Mono', monospace;
             margin: 0;
-            padding: 40px 20px;
-            color: var(--text);
+            padding: 20px;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            padding-bottom: 100px; /* Space for the stats bar */
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
+            border: 1px solid #1a2a44;
+            background: rgba(11, 20, 38, 0.8);
         }
 
         header {
-            background: var(--mlea-navy);
-            color: white;
-            padding: 30px;
-            border-radius: 8px 8px 0 0;
-            border-bottom: 5px solid var(--mlea-gold);
+            padding: 20px;
+            border-bottom: 2px solid var(--accent-gold);
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            background: rgba(0,0,0,0.3);
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 1.5rem;
+        .rank-category {
+            padding: 10px 20px;
+            background: rgba(197, 160, 89, 0.1);
+            border-left: 5px solid var(--accent-gold);
+            margin-top: 20px;
+            color: white;
             letter-spacing: 2px;
-            text-transform: uppercase;
         }
 
-        .rank-section {
-            background: var(--card-bg);
-            margin-top: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 12px; text-align: left; font-size: 0.7rem; color: var(--accent-gold); text-transform: uppercase; border-bottom: 1px solid #1a2a44; }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
 
-        .section-title {
-            background: #f8f9fa;
-            padding: 15px 25px;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #eee;
-            color: var(--mlea-navy);
+        /* The Stats HUD in Bottom Right */
+        #stats-hud {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(11, 20, 38, 0.95);
+            border: 1px solid var(--accent-gold);
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1000;
+            min-width: 250px;
         }
 
-        .section-title::before {
-            content: "";
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            background: var(--mlea-gold);
-            margin-right: 10px;
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            border-bottom: 1px hideen rgba(255,255,255,0.1);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+        .stat-count { color: var(--accent-gold); font-weight: bold; }
+        .stat-label { color: white; text-transform: uppercase; }
 
-        th {
-            text-align: left;
-            font-size: 0.75rem;
-            color: #888;
-            text-transform: uppercase;
-            padding: 15px 25px;
-            background: #fff;
-        }
-
-        td {
-            padding: 12px 25px;
-            border-top: 1px solid #f1f1f1;
-            font-size: 0.9rem;
-        }
-
-        .badge-id {
-            font-weight: bold;
-            color: var(--mlea-navy);
-        }
-
-        .tag {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            background: #eee;
-        }
-
-        .status-active { background: #d1e7dd; color: #0f5132; }
-        .status-other { background: #fff3cd; color: #856404; }
-
-        .loading-shimmer {
-            text-align: center;
-            padding: 50px;
-            color: #888;
-        }
+        .status-led { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .online { background: var(--terminal-green); box-shadow: 0 0 5px var(--terminal-green); }
+        .offline { background: #333; }
     </style>
 </head>
 <body>
@@ -121,105 +89,109 @@
 <div class="container">
     <header>
         <div>
-            <h1>Municipal Law Enforcement Agency</h1>
-            <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Master Personnel Record // Official Use Only</div>
+            <h1 style="margin:0; color:white; letter-spacing:3px;">PERSONNEL DATABASE</h1>
+            <div style="font-size:0.7rem;">UNIT READOUT // ENCRYPTED</div>
         </div>
-        <div id="counter" style="font-size: 1.2rem; font-weight: bold; color: var(--mlea-gold);">--</div>
     </header>
 
-    <div id="roster-content">
-        <div class="rank-section">
-            <div class="section-title">Department Executive</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 10%;">ID</th>
-                        <th style="width: 20%;">Rank</th>
-                        <th style="width: 30%;">Name</th>
-                        <th style="width: 20%;">Joined</th>
-                        <th style="width: 20%;">Status</th>
-                    </tr>
-                </thead>
-                <tbody id="group-exec"></tbody>
-            </table>
-        </div>
+    <div class="rank-category">Chain of Command</div>
+    <table>
+        <tbody id="body-exec"></tbody>
+    </table>
 
-        <div class="rank-section">
-            <div class="section-title">Field Supervisors</div>
-            <table>
-                <tbody id="group-super"></tbody>
-            </table>
-        </div>
+    <div class="rank-category">Supervisory Personnel</div>
+    <table>
+        <tbody id="body-super"></tbody>
+    </table>
 
-        <div class="rank-section">
-            <div class="section-title">Patrol Personnel</div>
-            <table>
-                <tbody id="group-patrol"></tbody>
-            </table>
+    <div class="rank-category">Field Personnel</div>
+    <table>
+        <tbody id="body-patrol"></tbody>
+    </table>
+</div>
+
+<div id="stats-hud">
+    <div style="font-size:0.6rem; color:var(--accent-gold); margin-bottom:5px; border-bottom:1px solid var(--accent-gold)">DISTRIBUTION DATA</div>
+    <div id="rank-counts">
         </div>
-    </div>
 </div>
 
 <script>
-const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSAbS7bw1SORtP8GVyQ95rb7h_JcRJ0sQR6xPB5-aX9vXxgxTUlXCv1oenjnvoBp72Exm69dcoqKaq9/pub?output=csv';
+const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSAbS7bw1SORtP8GVyQ95rb7h_JcRJ0sQR6xPB5-aX9vXxgxTUlXCv1oenjnvoBp72Exm69dcoqKaq9/pub?output=csv&cache=' + Math.random();
 
-async function loadData() {
+async function loadRoster() {
     try {
         const response = await fetch(csvUrl);
         const data = await response.text();
-        const rows = data.split('\n').slice(2); // Skip header rows
+        const rows = data.split('\n');
 
-        let total = 0;
-        const containers = {
-            exec: document.getElementById('group-exec'),
-            super: document.getElementById('group-super'),
-            patrol: document.getElementById('group-patrol')
+        const groups = {
+            exec: document.getElementById('body-exec'),
+            super: document.getElementById('body-super'),
+            patrol: document.getElementById('body-patrol')
         };
+        
+        // This object will store our counts
+        let rankTally = {};
 
-        rows.forEach(row => {
+        rows.forEach((row, i) => {
+            if (i < 2) return; 
             const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-            if (cols.length < 8) return;
+            
+            const name   = cols[2]?.replace(/"/g, "").trim();
+            const id     = cols[3]?.replace(/"/g, "").trim();
+            const rank   = cols[4]?.replace(/"/g, "").trim();
+            const status = cols[8]?.replace(/"/g, "").trim();
 
-            // MAPPING: Adjust these numbers if columns shift
-            const id = cols[4]?.replace(/"/g, "").trim();
-            const rank = cols[6]?.replace(/"/g, "").trim() || "Officer";
-            const name = cols[7]?.replace(/"/g, "").trim();
-            const status = cols[8]?.replace(/"/g, "").trim() || "Active";
-            const joined = cols[9]?.replace(/"/g, "").trim() || "--";
-
-            if (name && id) {
-                total++;
-                const tr = document.createElement('tr');
-                const sClass = status.toLowerCase().includes('active') ? 'status-active' : 'status-other';
+            if (name && name.length > 2 && !row.includes("TRF") && !row.includes("HSB")) {
                 
+                // --- UPDATE COUNTER ---
+                if (rank) {
+                    rankTally[rank] = (rankTally[rank] || 0) + 1;
+                }
+
+                const isActive = status?.toLowerCase().includes('active');
+                const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td class="badge-id" style="width: 10%;">${id}</td>
-                    <td style="width: 20%;">${rank}</td>
-                    <td style="width: 30%; font-weight: 500;">${name}</td>
-                    <td style="width: 20%; color: #666;">${joined}</td>
-                    <td style="width: 20%;"><span class="tag ${sClass}">${status}</span></td>
+                    <td width="10%"><span style="color:white; font-weight:bold;">${id}</span></td>
+                    <td width="20%">${rank}</td>
+                    <td width="50%" style="color:white; letter-spacing:1px;">${name.toUpperCase()}</td>
+                    <td width="20%">
+                        <span class="status-led ${isActive ? 'online' : 'offline'}"></span>
+                        <span style="font-size:0.7rem;">${isActive ? 'ACTIVE' : 'OFF'}</span>
+                    </td>
                 `;
 
-                // Sorting Logic
                 const r = rank.toLowerCase();
-                if (r.includes('comm') || r.includes('chief') || r.includes('capt') || r.includes('lieut')) {
-                    containers.exec.appendChild(tr);
-                } else if (r.includes('sgt') || r.includes('sergeant') || r.includes('corp')) {
-                    containers.super.appendChild(tr);
+                if (r.includes('chief') || r.includes('comm') || r.includes('capt') || r.includes('lieut')) {
+                    groups.exec.appendChild(tr);
+                } else if (r.includes('sgt') || r.includes('corp') || r.includes('sergeant')) {
+                    groups.super.appendChild(tr);
                 } else {
-                    containers.patrol.appendChild(tr);
+                    groups.patrol.appendChild(tr);
                 }
             }
         });
 
-        document.getElementById('counter').innerText = total + " ACTIVE";
-    } catch (e) {
-        console.error(e);
-        document.getElementById('roster-content').innerHTML = "<p style='text-align:center; padding:50px;'>Error loading data. Check spreadsheet publication.</p>";
-    }
-}
+        // --- RENDER THE HUD ---
+        const hud = document.getElementById('rank-counts');
+        hud.innerHTML = ''; // Clear it
+        
+        // Sort ranks by number (highest first)
+        Object.keys(rankTally).sort((a,b) => rankTally[b] - rankTally[a]).forEach(rankName => {
+            const line = document.createElement('div');
+            line.className = 'stat-line';
+            line.innerHTML = `
+                <span class="stat-label">${rankName}</span>
+                <span class="stat-count">${rankTally[rankName]}</span>
+            `;
+            hud.appendChild(line);
+        });
 
-loadData();
+    } catch (e) { console.error(e); }
+}
+loadRoster();
 </script>
+
 </body>
 </html>

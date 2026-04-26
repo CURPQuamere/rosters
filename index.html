@@ -3,85 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AGENCY TERMINAL | ANALYTICS</title>
+    <title>MLEA | Personnel Management</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
-
         :root {
-            --police-blue: #0b1426;
-            --accent-gold: #c5a059;
-            --terminal-green: #2ecc71;
-            --text-gray: #aebbc9;
+            --mlea-navy: #0a192f;
+            --mlea-gold: #b08d57;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --status-green: #2ecc71;
         }
 
         body {
-            background-color: #050a14;
-            color: var(--text-gray);
-            font-family: 'Share Tech Mono', monospace;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
             margin: 0;
-            padding: 20px;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 4px, 3px 100%;
-            padding-bottom: 100px; /* Space for the stats bar */
+            padding: 40px 20px;
+            color: var(--text);
+            padding-bottom: 120px; /* Space for the HUD */
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            border: 1px solid #1a2a44;
-            background: rgba(11, 20, 38, 0.8);
         }
 
         header {
-            padding: 20px;
-            border-bottom: 2px solid var(--accent-gold);
+            background: var(--mlea-navy);
+            color: white;
+            padding: 30px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 5px solid var(--mlea-gold);
             display: flex;
             justify-content: space-between;
-            background: rgba(0,0,0,0.3);
+            align-items: center;
         }
 
-        .rank-category {
-            padding: 10px 20px;
-            background: rgba(197, 160, 89, 0.1);
-            border-left: 5px solid var(--accent-gold);
-            margin-top: 20px;
-            color: white;
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
             letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .rank-section {
+            background: var(--card-bg);
+            margin-top: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section-title {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #eee;
+            color: var(--mlea-navy);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--mlea-gold);
+            margin-right: 12px;
         }
 
         table { width: 100%; border-collapse: collapse; }
-        th { padding: 12px; text-align: left; font-size: 0.7rem; color: var(--accent-gold); text-transform: uppercase; border-bottom: 1px solid #1a2a44; }
-        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
+        th { text-align: left; font-size: 0.7rem; color: #888; text-transform: uppercase; padding: 15px 25px; background: #fff; border-bottom: 1px solid #eee; }
+        td { padding: 12px 25px; border-top: 1px solid #f1f1f1; font-size: 0.9rem; }
 
-        /* The Stats HUD in Bottom Right */
+        .badge-id { font-weight: bold; color: var(--mlea-navy); }
+        
+        /* Stats HUD Styles */
         #stats-hud {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(11, 20, 38, 0.95);
-            border: 1px solid var(--accent-gold);
-            padding: 15px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.8);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
+            bottom: 25px;
+            right: 25px;
+            background: var(--mlea-navy);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 6px solid var(--mlea-gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            min-width: 220px;
             z-index: 1000;
-            min-width: 250px;
         }
 
         .stat-line {
             display: flex;
             justify-content: space-between;
-            font-size: 0.85rem;
-            border-bottom: 1px hideen rgba(255,255,255,0.1);
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 3px;
         }
 
-        .stat-count { color: var(--accent-gold); font-weight: bold; }
-        .stat-label { color: white; text-transform: uppercase; }
+        .stat-count { color: var(--mlea-gold); font-weight: bold; }
 
-        .status-led { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-        .online { background: var(--terminal-green); box-shadow: 0 0 5px var(--terminal-green); }
-        .offline { background: #333; }
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--status-green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
     </style>
 </head>
 <body>
@@ -89,37 +122,47 @@
 <div class="container">
     <header>
         <div>
-            <h1 style="margin:0; color:white; letter-spacing:3px;">PERSONNEL DATABASE</h1>
-            <div style="font-size:0.7rem;">UNIT READOUT // ENCRYPTED</div>
+            <h1>Municipal Law Enforcement</h1>
+            <div style="font-size: 0.8rem; opacity: 0.7;">Official Personnel Management System</div>
         </div>
     </header>
 
-    <div class="rank-category">Chain of Command</div>
-    <table>
-        <tbody id="body-exec"></tbody>
-    </table>
+    <div class="rank-section">
+        <div class="section-title">Department Executive</div>
+        <table>
+            <thead>
+                <tr>
+                    <th width="10%">ID</th>
+                    <th width="20%">Rank</th>
+                    <th width="35%">Name</th>
+                    <th width="20%">Join Date</th>
+                    <th width="15%">Status</th>
+                </tr>
+            </thead>
+            <tbody id="body-exec"></tbody>
+        </table>
+    </div>
 
-    <div class="rank-category">Supervisory Personnel</div>
-    <table>
-        <tbody id="body-super"></tbody>
-    </table>
+    <div class="rank-section">
+        <div class="section-title">Field Supervisors</div>
+        <table><tbody id="body-super"></tbody></table>
+    </div>
 
-    <div class="rank-category">Field Personnel</div>
-    <table>
-        <tbody id="body-patrol"></tbody>
-    </table>
+    <div class="rank-section">
+        <div class="section-title">Field Personnel</div>
+        <table><tbody id="body-patrol"></tbody></table>
+    </div>
 </div>
 
 <div id="stats-hud">
-    <div style="font-size:0.6rem; color:var(--accent-gold); margin-bottom:5px; border-bottom:1px solid var(--accent-gold)">DISTRIBUTION DATA</div>
-    <div id="rank-counts">
-        </div>
+    <div style="font-weight: bold; font-size: 0.7rem; color: var(--mlea-gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Rank Distribution</div>
+    <div id="rank-counts"></div>
 </div>
 
 <script>
 const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSAbS7bw1SORtP8GVyQ95rb7h_JcRJ0sQR6xPB5-aX9vXxgxTUlXCv1oenjnvoBp72Exm69dcoqKaq9/pub?output=csv&cache=' + Math.random();
 
-async function loadRoster() {
+async function loadData() {
     try {
         const response = await fetch(csvUrl);
         const data = await response.text();
@@ -131,7 +174,6 @@ async function loadRoster() {
             patrol: document.getElementById('body-patrol')
         };
         
-        // This object will store our counts
         let rankTally = {};
 
         rows.forEach((row, i) => {
@@ -141,24 +183,24 @@ async function loadRoster() {
             const name   = cols[2]?.replace(/"/g, "").trim();
             const id     = cols[3]?.replace(/"/g, "").trim();
             const rank   = cols[4]?.replace(/"/g, "").trim();
+            const date   = cols[7]?.replace(/"/g, "").trim();
             const status = cols[8]?.replace(/"/g, "").trim();
 
-            if (name && name.length > 2 && !row.includes("TRF") && !row.includes("HSB")) {
-                
-                // --- UPDATE COUNTER ---
-                if (rank) {
-                    rankTally[rank] = (rankTally[rank] || 0) + 1;
-                }
+            const isGarbage = row.toUpperCase().includes("TRF") || row.toUpperCase().includes("HSB");
+
+            if (name && name.length > 2 && !isGarbage) {
+                if (rank) { rankTally[rank] = (rankTally[rank] || 0) + 1; }
 
                 const isActive = status?.toLowerCase().includes('active');
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td width="10%"><span style="color:white; font-weight:bold;">${id}</span></td>
-                    <td width="20%">${rank}</td>
-                    <td width="50%" style="color:white; letter-spacing:1px;">${name.toUpperCase()}</td>
-                    <td width="20%">
-                        <span class="status-led ${isActive ? 'online' : 'offline'}"></span>
-                        <span style="font-size:0.7rem;">${isActive ? 'ACTIVE' : 'OFF'}</span>
+                    <td class="badge-id">${id}</td>
+                    <td>${rank}</td>
+                    <td style="font-weight:600; color:var(--mlea-navy);">${name}</td>
+                    <td style="color:#666;">${date || '--'}</td>
+                    <td>
+                        <span class="status-dot" style="background-color:${isActive ? '#2ecc71' : '#ccc'}"></span>
+                        <span style="font-size:0.8rem; font-weight:bold;">${isActive ? 'ACTIVE' : 'OFF'}</span>
                     </td>
                 `;
 
@@ -173,25 +215,18 @@ async function loadRoster() {
             }
         });
 
-        // --- RENDER THE HUD ---
+        // Update HUD
         const hud = document.getElementById('rank-counts');
-        hud.innerHTML = ''; // Clear it
-        
-        // Sort ranks by number (highest first)
         Object.keys(rankTally).sort((a,b) => rankTally[b] - rankTally[a]).forEach(rankName => {
-            const line = document.createElement('div');
-            line.className = 'stat-line';
-            line.innerHTML = `
-                <span class="stat-label">${rankName}</span>
-                <span class="stat-count">${rankTally[rankName]}</span>
-            `;
-            hud.appendChild(line);
+            const div = document.createElement('div');
+            div.className = 'stat-line';
+            div.innerHTML = `<span>${rankName}</span><span class="stat-count">${rankTally[rankName]}</span>`;
+            hud.appendChild(div);
         });
 
     } catch (e) { console.error(e); }
 }
-loadRoster();
+loadData();
 </script>
-
 </body>
 </html>
